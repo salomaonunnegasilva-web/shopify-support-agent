@@ -1,0 +1,115 @@
+[
+  {
+    "order_number": "1019",
+    "email": "carlos.mendes@example.com",
+    "customer_name": "Carlos Mendes",
+    "created_at": "2026-10-18",
+    "financial_status": "paid",
+    "fulfillment_status": "fulfilled",
+    "delivered_at": "2026-10-22",
+    "total": 219.0,
+    "line_items": [{"sku": "JP-DUV-LIN-K", "title": "Washed Linen Duvet Cover, King", "quantity": 1, "price": 219.0}],
+    "tracking": {"company": "UPS", "number": "1Z999AA10123450019", "status": "delivered"},
+    "shipping_address": {"city": "Austin", "province": "TX", "zip": "78704"}
+  },
+  {
+    "order_number": "1033",
+    "email": "rachel.kim@example.com",
+    "customer_name": "Rachel Kim",
+    "created_at": "2026-11-12",
+    "financial_status": "paid",
+    "fulfillment_status": "fulfilled",
+    "delivered_at": "2026-11-18",
+    "total": 145.0,
+    "line_items": [{"sku": "JP-THROW-WOOL", "title": "Merino Wool Throw", "quantity": 1, "price": 145.0}],
+    "tracking": {"company": "UPS", "number": "1Z999AA10123450033", "status": "delivered"},
+    "shipping_address": {"city": "Seattle", "province": "WA", "zip": "98103"}
+  },
+  {
+    "order_number": "1038",
+    "email": "priya.raman@example.com",
+    "customer_name": "Priya Raman",
+    "created_at": "2026-11-20",
+    "financial_status": "paid",
+    "fulfillment_status": "fulfilled",
+    "delivered_at": "2026-11-24",
+    "total": 56.0,
+    "line_items": [{"sku": "JP-MUG-SAGE", "title": "Stoneware Mug, Sage", "quantity": 2, "price": 28.0}],
+    "tracking": {"company": "USPS", "number": "9400111899223100001038", "status": "delivered"},
+    "shipping_address": {"city": "Portland", "province": "OR", "zip": "97214"}
+  },
+  {
+    "order_number": "1041",
+    "email": "maya.thompson@example.com",
+    "customer_name": "Maya Thompson",
+    "created_at": "2026-11-26",
+    "financial_status": "paid",
+    "fulfillment_status": "fulfilled",
+    "delivered_at": null,
+    "total": 92.0,
+    "line_items": [
+      {"sku": "JP-CNDL-CEDAR", "title": "Cedar & Smoke Soy Candle, 8 oz", "quantity": 2, "price": 32.0},
+      {"sku": "JP-MUG-SAGE", "title": "Stoneware Mug, Sage", "quantity": 1, "price": 28.0}
+    ],
+    "tracking": {"company": "UPS", "number": "1Z999AA10123456784", "status": "in_transit", "last_scan": "2026-12-03 Sacramento, CA", "estimated_delivery": "2026-12-05"},
+    "shipping_address": {"city": "San Jose", "province": "CA", "zip": "95112"}
+  },
+  {
+    "order_number": "1044",
+    "email": "alex.r@example.net",
+    "customer_name": "Alex Rivera",
+    "created_at": "2026-11-27",
+    "financial_status": "paid",
+    "fulfillment_status": "fulfilled",
+    "delivered_at": "2026-12-01",
+    "total": 38.0,
+    "line_items": [{"sku": "JP-DIFF-EUC", "title": "Eucalyptus Reed Diffuser", "quantity": 1, "price": 38.0}],
+    "tracking": {"company": "USPS", "number": "9400111899223100001044", "status": "delivered"},
+    "shipping_address": {"city": "Denver", "province": "CO", "zip": "80205"}
+  },
+  {
+    "order_number": "1047",
+    "email": "daniel.okafor@example.com",
+    "customer_name": "Daniel Okafor",
+    "created_at": "2026-11-29",
+    "financial_status": "paid",
+    "fulfillment_status": "unfulfilled",
+    "delivered_at": null,
+    "total": 96.0,
+    "line_items": [
+      {"sku": "JP-CNDL-FIG", "title": "Black Fig Soy Candle, 8 oz", "quantity": 2, "price": 32.0},
+      {"sku": "JP-CNDL-CEDAR", "title": "Cedar & Smoke Soy Candle, 8 oz", "quantity": 1, "price": 32.0}
+    ],
+    "tracking": null,
+    "shipping_address": {"city": "Chicago", "province": "IL", "zip": "60614"}
+  },
+  {
+    "order_number": "1049",
+    "email": "tom.becker@example.com",
+    "customer_name": "Tom Becker",
+    "created_at": "2026-12-02",
+    "financial_status": "paid",
+    "fulfillment_status": "unfulfilled",
+    "delivered_at": null,
+    "total": 64.0,
+    "line_items": [{"sku": "JP-BOWL-SET", "title": "Speckled Ceramic Bowl Set (4)", "quantity": 1, "price": 64.0}],
+    "tracking": null,
+    "shipping_address": {"city": "Phoenix", "province": "AZ", "zip": "85004"}
+  },
+  {
+    "order_number": "1052",
+    "email": "jenna.ellis@example.com",
+    "customer_name": "Jenna Ellis",
+    "created_at": "2026-12-03",
+    "financial_status": "paid",
+    "fulfillment_status": "fulfilled",
+    "delivered_at": null,
+    "total": 183.0,
+    "line_items": [
+      {"sku": "JP-THROW-WOOL", "title": "Merino Wool Throw", "quantity": 1, "price": 145.0},
+      {"sku": "JP-DIFF-EUC", "title": "Eucalyptus Reed Diffuser", "quantity": 1, "price": 38.0}
+    ],
+    "tracking": {"company": "UPS", "number": "1Z999AA10123450052", "status": "in_transit", "estimated_delivery": "2026-12-08"},
+    "shipping_address": {"city": "Boise", "province": "ID", "zip": "83702"}
+  }
+]

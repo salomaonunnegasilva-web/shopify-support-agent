@@ -1,0 +1,12 @@
+[
+  {"email": "carlos.mendes@example.com", "name": "Carlos Mendes", "orders_count": 1, "prior_tickets": []},
+  {"email": "rachel.kim@example.com", "name": "Rachel Kim", "orders_count": 3, "prior_tickets": [
+    {"date": "2026-11-21", "subject": "Throw arrived with a pulled thread", "status": "awaiting customer photo"}
+  ]},
+  {"email": "priya.raman@example.com", "name": "Priya Raman", "orders_count": 2, "prior_tickets": []},
+  {"email": "maya.thompson@example.com", "name": "Maya Thompson", "orders_count": 1, "prior_tickets": []},
+  {"email": "alex.r@example.net", "name": "Alex Rivera", "orders_count": 1, "prior_tickets": []},
+  {"email": "daniel.okafor@example.com", "name": "Daniel Okafor", "orders_count": 4, "prior_tickets": []},
+  {"email": "tom.becker@example.com", "name": "Tom Becker", "orders_count": 1, "prior_tickets": []},
+  {"email": "jenna.ellis@example.com", "name": "Jenna Ellis", "orders_count": 2, "prior_tickets": []}
+]

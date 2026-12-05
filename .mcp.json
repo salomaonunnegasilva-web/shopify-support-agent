@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "juniper-pine-support": {
+      "command": "python",
+      "args": ["-m", "support_agent", "mcp"]
+    }
+  }
+}

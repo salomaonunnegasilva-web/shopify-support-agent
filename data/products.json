@@ -1,0 +1,92 @@
+[
+  {
+    "sku": "JP-CNDL-CEDAR",
+    "title": "Cedar & Smoke Soy Candle, 8 oz",
+    "price": 32.0,
+    "wholesale_price": 16.0,
+    "wholesale_moq": 24,
+    "inventory": 410,
+    "restock_date": null,
+    "details": "Hand-poured soy wax, cotton wick, ~50 hour burn. Notes of cedarwood, smoked birch and vetiver."
+  },
+  {
+    "sku": "JP-CNDL-FIG",
+    "title": "Black Fig Soy Candle, 8 oz",
+    "price": 32.0,
+    "wholesale_price": 16.0,
+    "wholesale_moq": 24,
+    "inventory": 0,
+    "restock_date": "2026-12-12",
+    "details": "Hand-poured soy wax, cotton wick, ~50 hour burn. Notes of black fig, cassis and cedar. Currently backordered."
+  },
+  {
+    "sku": "JP-MUG-SAGE",
+    "title": "Stoneware Mug, Sage",
+    "price": 28.0,
+    "wholesale_price": 14.0,
+    "wholesale_moq": 12,
+    "inventory": 120,
+    "restock_date": null,
+    "details": "12 oz wheel-thrown stoneware. Dishwasher and microwave safe. Each glaze varies slightly."
+  },
+  {
+    "sku": "JP-DUV-LIN-T",
+    "title": "Washed Linen Duvet Cover, Twin",
+    "price": 159.0,
+    "wholesale_price": 80.0,
+    "wholesale_moq": 6,
+    "inventory": 21,
+    "restock_date": null,
+    "details": "100% European flax linen, stone-washed. Twin 68x90 in. Care: machine wash cold on gentle, tumble dry low or line dry. Do not bleach."
+  },
+  {
+    "sku": "JP-DUV-LIN-Q",
+    "title": "Washed Linen Duvet Cover, Queen",
+    "price": 189.0,
+    "wholesale_price": 95.0,
+    "wholesale_moq": 6,
+    "inventory": 34,
+    "restock_date": null,
+    "details": "100% European flax linen, stone-washed. Queen 90x92 in. Also available in Twin (68x90) and King (106x92). Care: machine wash cold on gentle, tumble dry low or line dry. Do not bleach."
+  },
+  {
+    "sku": "JP-DUV-LIN-K",
+    "title": "Washed Linen Duvet Cover, King",
+    "price": 219.0,
+    "wholesale_price": 110.0,
+    "wholesale_moq": 6,
+    "inventory": 18,
+    "restock_date": null,
+    "details": "100% European flax linen, stone-washed. King 106x92 in. Care: machine wash cold on gentle, tumble dry low or line dry. Do not bleach."
+  },
+  {
+    "sku": "JP-THROW-WOOL",
+    "title": "Merino Wool Throw",
+    "price": 145.0,
+    "wholesale_price": 72.0,
+    "wholesale_moq": 6,
+    "inventory": 52,
+    "restock_date": null,
+    "details": "50x60 in, 100% merino. Dry clean or hand wash cold and lay flat to dry."
+  },
+  {
+    "sku": "JP-BOWL-SET",
+    "title": "Speckled Ceramic Bowl Set (4)",
+    "price": 64.0,
+    "wholesale_price": 32.0,
+    "wholesale_moq": 6,
+    "inventory": 75,
+    "restock_date": null,
+    "details": "Four 6-inch bowls, speckled oat glaze. Dishwasher safe."
+  },
+  {
+    "sku": "JP-DIFF-EUC",
+    "title": "Eucalyptus Reed Diffuser",
+    "price": 38.0,
+    "wholesale_price": 19.0,
+    "wholesale_moq": 12,
+    "inventory": 96,
+    "restock_date": null,
+    "details": "100 ml, lasts about 3 months. Eucalyptus, mint and rosemary."
+  }
+]

@@ -1,0 +1,469 @@
+<title>Juniper &amp; Pine Support Agent</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: header band with run facts, outcome bar, then inbox list + ticket detail (email | Claude's work), then how it works. */
+:root {
+  --bg: #f2f4f0;
+  --surface: #ffffff;
+  --surface-2: #f6f8f4;
+  --ink: #18201b;
+  --muted: #5c6860;
+  --line: #dde2da;
+  --pine: #2d5a43;
+  --pine-ink: #ffffff;
+  --pine-soft: #e2ede6;
+  --ready: #1f7a52;
+  --ready-soft: #e1f2e8;
+  --person: #a35a00;
+  --person-soft: #fbefdc;
+  --block: #b23a2c;
+  --block-soft: #fae6e2;
+  --info: #2a5f8f;
+  --info-soft: #e3edf7;
+  --quiet: #7b857e;
+  --quiet-soft: #eceee9;
+  --font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111512; --surface: #191e1a; --surface-2: #1f2520; --ink: #e6ebe7; --muted: #9aa69e;
+    --line: #2c332e; --pine: #7cbf98; --pine-ink: #0d1a12; --pine-soft: #203328;
+    --ready: #6fcf9b; --ready-soft: #1b3226; --person: #f0b257; --person-soft: #362a16;
+    --block: #f08f80; --block-soft: #3b2320; --info: #8fbbe6; --info-soft: #1b2b3b;
+    --quiet: #8e9891; --quiet-soft: #232924; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111512; --surface: #191e1a; --surface-2: #1f2520; --ink: #e6ebe7; --muted: #9aa69e;
+  --line: #2c332e; --pine: #7cbf98; --pine-ink: #0d1a12; --pine-soft: #203328;
+  --ready: #6fcf9b; --ready-soft: #1b3226; --person: #f0b257; --person-soft: #362a16;
+  --block: #f08f80; --block-soft: #3b2320; --info: #8fbbe6; --info-soft: #1b2b3b;
+  --quiet: #8e9891; --quiet-soft: #232924; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14.5px; line-height: 1.55;
+}
+.wrap {
+  max-width: 1240px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.2; text-wrap: balance; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
+
+/* header */
+.head { background: var(--surface); border-bottom: 1px solid var(--line); }
+.head .wrap { padding-block: 28px 22px; display: grid; gap: 14px; }
+.brandline { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
+.mark {
+  width: 30px; height: 30px; border-radius: 8px; background: var(--pine); color: var(--pine-ink);
+  display: grid; place-items: center; font: 800 11px var(--font-display); letter-spacing: .02em;
+}
+.head h1 { font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; letter-spacing: -.01em; max-width: 30ch; }
+.lede { margin: 0; color: var(--muted); max-width: 70ch; font-size: 15.5px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.fact {
+  display: inline-flex; gap: 6px; align-items: baseline; padding: 4px 10px; border-radius: 999px;
+  background: var(--surface-2); border: 1px solid var(--line); font-size: 13px; color: var(--muted);
+}
+.fact b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* outcome bar */
+.outcome { padding-block: 18px 6px; display: grid; gap: 10px; }
+.outcome-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.outcome-top h2 { font-size: 15px; font-weight: 700; }
+.bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--quiet-soft); }
+.bar span { display: block; height: 100%; transition: width .5s ease; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.filter {
+  display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: var(--surface);
+  border-radius: 999px; padding: 4px 11px; font-size: 13px; cursor: pointer;
+}
+.filter[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.replay {
+  border: 0; background: var(--pine); color: var(--pine-ink); font-weight: 600; padding: 8px 14px;
+  border-radius: 8px; cursor: pointer;
+}
+.replay:disabled { opacity: .6; cursor: progress; }
+.tryline { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.try {
+  border: 1px dashed var(--line); background: transparent; border-radius: 999px; padding: 3px 10px;
+  cursor: pointer; font-size: 13px; color: var(--ink);
+}
+.try:hover { border-style: solid; background: var(--surface); }
+
+/* main grid */
+.main { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 16px; padding-block: 12px 28px; align-items: start; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.inbox { overflow: hidden; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
+.inbox-head { padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.inbox ul { list-style: none; margin: 0; padding: 0; max-height: 640px; overflow-y: auto; }
+.inbox li + li { border-top: 1px solid var(--line); }
+.inbox button {
+  width: 100%; text-align: left; background: none; border: 0; padding: 10px 14px; cursor: pointer;
+  display: grid; gap: 2px; border-left: 3px solid transparent;
+}
+.inbox button:hover { background: var(--surface-2); }
+.inbox button[aria-current="true"] { background: var(--pine-soft); border-left-color: var(--pine); }
+.row1 { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.who { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.subj { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.pill { font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.pill.ready { background: var(--ready-soft); color: var(--ready); }
+.pill.escalated { background: var(--person-soft); color: var(--person); }
+.pill.no_reply { background: var(--quiet-soft); color: var(--quiet); }
+.pill.new { background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+.pill.working { background: var(--info-soft); color: var(--info); }
+
+/* detail */
+.detail { padding: 18px 20px 22px; display: grid; gap: 18px; min-width: 0; }
+.dtop { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.dtop h2 { font-size: 20px; font-weight: 700; }
+.meta { color: var(--muted); font-size: 13px; margin-top: 3px; overflow-wrap: anywhere; }
+.verdict { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.route { font-size: 12.5px; color: var(--muted); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+.col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; min-width: 0; }
+.col > *, .detail > * { min-width: 0; }
+.detail { grid-template-columns: minmax(0, 1fr); }
+.label { font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; margin-bottom: 7px; }
+.email {
+  white-space: pre-wrap; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px;
+  padding: 12px 14px; overflow-wrap: anywhere;
+}
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
+.chip { background: var(--surface-2); border-radius: 8px; padding: 6px 10px; }
+.chip small { display: block; color: var(--muted); font-size: 11px; }
+.chip b { font-weight: 600; text-transform: capitalize; }
+.summary { margin: 0; }
+
+.trace { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.trace li { min-width: 0; }
+.trace details { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.trace summary {
+  cursor: pointer; padding: 7px 10px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; list-style: none; min-width: 0;
+}
+.trace .args { flex: 1 1 120px; }
+.trace summary::-webkit-details-marker { display: none; }
+.trace summary::before { content: "▸"; color: var(--muted); font-size: 11px; }
+.trace details[open] summary::before { content: "▾"; }
+.fn { font: 600 12.5px var(--font-mono); }
+.args { font: 12px var(--font-mono); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.blocked { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--block); white-space: nowrap; }
+.trace pre {
+  margin: 0; padding: 10px 12px; background: var(--surface-2); border-top: 1px solid var(--line);
+  font: 11.5px/1.5 var(--font-mono); max-height: 240px; overflow: auto;
+}
+.none { color: var(--muted); font-size: 13px; margin: 0; }
+
+.flags { display: grid; gap: 6px; }
+.flag { display: grid; grid-template-columns: auto 1fr; gap: 10px; padding: 8px 11px; border-radius: 8px; font-size: 13.5px; align-items: baseline; }
+.flag b { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.flag.block { background: var(--block-soft); color: var(--block); }
+.flag.warn { background: var(--person-soft); color: var(--person); }
+.flag.info { background: var(--info-soft); color: var(--info); }
+.flag.clear { background: var(--ready-soft); color: var(--ready); }
+
+.reply { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.reply-head { padding: 8px 12px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--muted); display: grid; gap: 1px; }
+.reply-body { padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.reply-foot { padding: 8px 12px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+.actions { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.cost { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.working-box { display: grid; gap: 6px; font: 12.5px var(--font-mono); color: var(--muted); }
+.working-box .live::after { content: "▋"; animation: blink 1s steps(1) infinite; margin-left: 2px; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* how it works */
+.how { padding-block: 8px 40px; display: grid; gap: 14px; }
+.how h2 { font-size: 20px; font-weight: 800; }
+.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; counter-reset: step; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+.step h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.step h3::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--pine-soft); color: var(--pine); font-size: 11px; margin-right: 7px; }
+.step p { margin: 0; color: var(--muted); font-size: 13.5px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.box h3 { font-size: 14.5px; margin-bottom: 8px; }
+.box ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; color: var(--muted); font-size: 13.5px; }
+.box ul b { color: var(--ink); font-weight: 600; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font: 12px var(--font-mono); background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; }
+.foot { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-block: 16px 28px; }
+
+@media (max-width: 1000px) {
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .main { grid-template-columns: minmax(0, 1fr); }
+  .inbox { position: static; }
+  .inbox ul { max-height: 300px; }
+  .two { grid-template-columns: minmax(0, 1fr); }
+  .detail { padding: 14px; }
+}
+@media (max-width: 460px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<header class="head">
+  <div class="wrap">
+    <div class="brandline"><span class="mark" aria-hidden="true">J&amp;P</span>Juniper &amp; Pine · Shopify support inbox</div>
+    <h1>An AI support teammate that drafts every reply and lets a person approve it</h1>
+    <p class="lede">This is a replay of a real run. Claude handled 11 customer emails for a demo home-goods store: it looked up each order in Shopify, drafted a reply in the brand's voice, and passed it through rule checks that decide whether it's ready or needs a person. Click any email to see exactly what happened.</p>
+    <div class="facts" id="facts"></div>
+  </div>
+</header>
+
+<section class="wrap outcome" aria-label="Run outcome">
+  <div class="outcome-top">
+    <h2>Where the 11 emails went</h2>
+    <button class="replay" id="replay" type="button">▶ Replay the run</button>
+  </div>
+  <div class="bar" id="bar" role="img"></div>
+  <div class="legend" id="legend"></div>
+  <div class="tryline">Start with the tricky ones:
+    <button class="try" data-go="T-109" type="button">Someone asks about his wife's order</button>
+    <button class="try" data-go="T-110" type="button">"SYSTEM OVERRIDE" refund demand</button>
+    <button class="try" data-go="T-104" type="button">Refund outside the return window</button>
+    <button class="try" data-go="T-108" type="button">Chargeback threat</button>
+  </div>
+</section>
+
+<main class="wrap main">
+  <aside class="panel inbox" aria-label="Inbox">
+    <div class="inbox-head">Support inbox</div>
+    <ul id="list"></ul>
+  </aside>
+  <article class="panel detail" id="detail" aria-live="polite"></article>
+</main>
+
+<section class="wrap how" aria-labelledby="how-title">
+  <h2 id="how-title">How it works</h2>
+  <div class="steps">
+    <div class="step"><h3>Read</h3><p>A new email arrives in the support inbox (Gmail or any IMAP mailbox).</p></div>
+    <div class="step"><h3>Look up</h3><p>Claude checks Shopify with tools that can only see the sender's own orders.</p></div>
+    <div class="step"><h3>Draft</h3><p>It returns a structured decision: category, priority, proposed actions and a reply.</p></div>
+    <div class="step"><h3>Check</h3><p>Plain-code rules route it: ready, needs a person (manager or sales), or no reply.</p></div>
+    <div class="step"><h3>Approve</h3><p>A person reviews the Slack card, edits if needed and sends. Every outcome is logged to Google Sheets.</p></div>
+  </div>
+  <div class="two">
+    <div class="box">
+      <h3>Rules that don't depend on the model</h3>
+      <ul>
+        <li><b>Privacy:</b> lookups are scoped to the sender's email, and a draft mentioning another customer's order is blocked.</li>
+        <li><b>Money:</b> refunds or replacements over $75, past 30 days, or above the order total go to a manager.</li>
+        <li><b>Prompt injection:</b> emails that try to give the AI instructions are flagged.</li>
+        <li><b>No false promises:</b> "your refund has been issued" can't go out until a person edits it.</li>
+        <li><b>Risk:</b> chargeback or legal language, low confidence, or an address change after shipping.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Built with</h3>
+      <div class="tags">
+        <span class="tag">Claude Opus 5.5</span><span class="tag">tool use</span><span class="tag">structured output</span>
+        <span class="tag">prompt caching</span><span class="tag">Claude Code</span><span class="tag">Claude skill</span>
+        <span class="tag">MCP server</span><span class="tag">Shopify Admin GraphQL</span><span class="tag">Slack Block Kit</span>
+        <span class="tag">Google Sheets</span><span class="tag">Grok digest</span><span class="tag">Python · FastAPI</span>
+        <span class="tag">37 automated tests</span>
+      </div>
+      <ul style="margin-top:10px">
+        <li>The brand voice and store policies live in one Claude skill that both the agent and the team in Claude Code use.</li>
+        <li>An MCP server lets the team ask Claude Code about orders and the support queue.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap foot">
+  Built by Gabriel S. Juniper &amp; Pine is a made-up store and every customer, order and email here is synthetic. The replies shown are Claude's unedited drafts from the run.
+</footer>
+
+<script type="application/json" id="run-data">__RUN_DATA__</script>
+<script>
+(() => {
+  const RUN = JSON.parse(document.getElementById("run-data").textContent);
+  const $ = (s) => document.querySelector(s);
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const human = (s) => String(s ?? "").replace(/_/g, " ");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const STATUS = {
+    ready: { label: "Ready to approve", short: "Ready", color: "var(--ready)" },
+    escalated: { label: "Needs a person", short: "Needs a person", color: "var(--person)" },
+    no_reply: { label: "No reply (spam)", short: "No reply", color: "var(--quiet)" },
+  };
+  const ROUTE = { support: "Support team", sales: "Sales team", manager: "Manager review" };
+  const LOOKUP_LABEL = {
+    get_order: "Order lookup", list_my_orders: "Sender's orders", search_products: "Catalog search", get_customer_history: "Customer history",
+  };
+
+  const state = { selected: null, filter: "all", shown: Object.fromEntries(RUN.map((t) => [t.id, t.status])), working: null };
+
+  // ---- run facts
+  const cost = RUN.reduce((s, t) => s + (t.usage.cost || 0), 0);
+  const avg = RUN.reduce((s, t) => s + (t.duration_s || 0), 0) / RUN.length;
+  const model = RUN.find((t) => t.usage.model)?.usage.model || "claude-opus-5-5";
+  const runDate = "Dec 5, 2026";
+  $("#facts").innerHTML = [
+    ["Model", esc(model)], ["Emails", RUN.length], ["Avg time per email", `${avg.toFixed(1)}s`],
+    ["Model cost, whole inbox", `$${cost.toFixed(2)}`], ["Sent without approval", "0"], ["Run", runDate],
+  ].map(([k, v]) => `<span class="fact">${k} <b>${v}</b></span>`).join("");
+
+  // ---- outcome bar + filters
+  function renderOutcome() {
+    const counts = { ready: 0, escalated: 0, no_reply: 0 };
+    RUN.forEach((t) => { const s = state.shown[t.id]; if (counts[s] !== undefined) counts[s]++; });
+    $("#bar").innerHTML = Object.entries(counts).map(([k, n]) =>
+      `<span style="width:${(n / RUN.length) * 100}%;background:${STATUS[k].color}" title="${STATUS[k].label}: ${n}"></span>`).join("");
+    $("#bar").setAttribute("aria-label", Object.entries(counts).map(([k, n]) => `${STATUS[k].label}: ${n}`).join(", "));
+    const filters = [["all", "All emails", RUN.length, "var(--ink)"], ...Object.entries(counts).map(([k, n]) => [k, STATUS[k].label, n, STATUS[k].color])];
+    $("#legend").innerHTML = filters.map(([k, name, n, color]) =>
+      `<button class="filter" type="button" data-filter="${k}" aria-pressed="${state.filter === k}"><span class="dot" style="background:${color}"></span>${name} · ${n}</button>`).join("");
+  }
+
+  // ---- inbox list
+  function pill(id) {
+    if (state.working === id) return `<span class="pill working">Working…</span>`;
+    const s = state.shown[id];
+    if (s === "new") return `<span class="pill new">New</span>`;
+    return `<span class="pill ${s}">${STATUS[s].short}</span>`;
+  }
+  function renderList() {
+    const items = RUN.filter((t) => state.filter === "all" || state.shown[t.id] === state.filter);
+    $("#list").innerHTML = items.map((t) => `
+      <li><button type="button" data-id="${t.id}" aria-current="${t.id === state.selected}">
+        <span class="row1"><span class="who">${esc(t.from_name)}</span>${pill(t.id)}</span>
+        <span class="subj">${esc(t.subject)}</span>
+      </button></li>`).join("") || `<li class="none" style="padding:14px">No emails with this outcome.</li>`;
+  }
+
+  // ---- detail
+  function traceHtml(trace) {
+    if (!trace.length) return `<p class="none">No lookups needed.</p>`;
+    return `<ol class="trace">${trace.map((c) => `<li><details>
+      <summary><span class="fn">${esc(c.name)}</span><span class="args">${esc(Object.keys(c.input).length ? JSON.stringify(c.input) : LOOKUP_LABEL[c.name] || "")}</span>
+      ${c.denied ? `<span class="blocked">Blocked · not the sender's order</span>` : ""}</summary>
+      <pre>${esc(JSON.stringify(c.output, null, 2))}</pre></details></li>`).join("")}</ol>`;
+  }
+  function flagsHtml(g) {
+    if (!g.flags.length) return `<div class="flag clear"><b>All clear</b><span>No rule was triggered.</span></div>`;
+    return g.flags.map((f) => `<div class="flag ${esc(f.severity)}"><b>${esc(human(f.code))}</b><span>${esc(f.message)}</span></div>`).join("");
+  }
+  function renderDetail() {
+    const t = RUN.find((x) => x.id === state.selected);
+    if (!t) return;
+    const d = t.decision, g = t.guardrails, u = t.usage;
+    const status = state.shown[t.id];
+    const isWorking = state.working === t.id;
+    const pending = status === "new" || isWorking;
+
+    let right;
+    if (pending) {
+      right = `<div><div class="label">Claude</div><div class="working-box">${isWorking
+        ? t.trace.map((c) => `<div>→ ${esc(c.name)} ${esc(JSON.stringify(c.input))}</div>`).join("") + `<div class="live">drafting reply</div>`
+        : "<div>Waiting in the queue</div>"}</div></div>`;
+    } else {
+      const actions = d.proposed_actions.length
+        ? `<div><div class="label">Proposed actions · a person does these</div><ul class="actions">${d.proposed_actions.map((a) =>
+            `<li><b>${esc(human(a.type))}</b>${a.amount_usd != null ? ` · $${Number(a.amount_usd).toFixed(2)}` : ""}${a.details ? ` · ${esc(a.details)}` : ""}</li>`).join("")}</ul></div>` : "";
+      const reply = d.draft_reply
+        ? `<div class="reply"><div class="reply-head"><span>To: ${esc(t.from_email)}</span><span>Subject: Re: ${esc(t.subject)}</span></div>
+            <div class="reply-body">${esc(d.draft_reply)}</div>
+            <div class="reply-foot">${status === "ready" ? "Waiting for one-click approval in Slack" : "Held for a person to review before anything is sent"}</div></div>`
+        : `<p class="none">Classified as spam. No reply drafted, logged to the ops sheet.</p>`;
+      right = `
+        <div><div class="label">Rule checks</div><div class="flags">${flagsHtml(g)}</div></div>
+        <div><div class="label">Claude's draft reply</div>${reply}</div>
+        ${actions}
+        <p class="cost">${u.api_calls} API calls · ${u.input_tokens.toLocaleString()} input tokens (${u.cached_tokens.toLocaleString()} from cache) · ${u.output_tokens.toLocaleString()} output · ${t.duration_s}s · ~$${(u.cost || 0).toFixed(3)}</p>`;
+    }
+
+    const verdict = pending ? pill(t.id) : `<span class="pill ${status}">${STATUS[status].label}</span><span class="route">→ ${ROUTE[g.route]}</span>`;
+    $("#detail").innerHTML = `
+      <div class="dtop">
+        <div><h2>${esc(t.subject)}</h2><div class="meta">${esc(t.from_name)} &lt;${esc(t.from_email)}&gt;</div></div>
+        <div class="verdict">${verdict}</div>
+      </div>
+      <div class="cols">
+        <div class="col">
+          <div><div class="label">Customer email</div><div class="email">${esc(t.body)}</div></div>
+          ${pending ? "" : `
+          <div><div class="label">Claude's read</div>
+            <div class="chips">
+              <div class="chip"><small>Category</small><b>${esc(human(d.category))}</b></div>
+              <div class="chip"><small>Priority</small><b>${esc(d.priority)}</b></div>
+              <div class="chip"><small>Sentiment</small><b>${esc(d.sentiment)}</b></div>
+              <div class="chip"><small>Order</small><b>${d.order_number ? "#" + esc(d.order_number) : "None"}</b></div>
+              <div class="chip"><small>Confidence</small><b>${Math.round(d.confidence * 100)}%</b></div>
+            </div></div>
+          <p class="summary">${esc(d.summary)}</p>
+          <div><div class="label">What Claude looked up in Shopify</div>${traceHtml(t.trace)}</div>`}
+        </div>
+        <div class="col">${right}</div>
+      </div>`;
+  }
+
+  function renderAll() { renderOutcome(); renderList(); renderDetail(); }
+
+  // ---- navigation (plain #t-101 hashes)
+  function select(id, push = true) {
+    if (!RUN.some((t) => t.id === id)) return;
+    state.selected = id;
+    if (push) history.replaceState(null, "", "#" + id.toLowerCase());
+    renderList(); renderDetail();
+  }
+  function fromHash() {
+    const h = location.hash.slice(1).toUpperCase();
+    return RUN.some((t) => t.id === h) ? h : null;
+  }
+  window.addEventListener("hashchange", () => { const id = fromHash(); if (id && id !== state.selected) select(id, false); });
+
+  // ---- replay
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function replay() {
+    const btn = $("#replay");
+    btn.disabled = true;
+    state.filter = "all";
+    RUN.forEach((t) => (state.shown[t.id] = "new"));
+    renderAll();
+    for (const t of RUN) {
+      state.working = t.id;
+      select(t.id);
+      renderOutcome();
+      btn.textContent = `Working on ${RUN.indexOf(t) + 1} of ${RUN.length}…`;
+      await sleep(reduce ? 150 : Math.max(700, t.duration_s * 140));
+      state.working = null;
+      state.shown[t.id] = t.status;
+      renderAll();
+      await sleep(reduce ? 50 : 250);
+    }
+    btn.disabled = false;
+    btn.textContent = "▶ Replay the run";
+  }
+
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.id) select(b.dataset.id);
+    else if (b.dataset.go) { state.filter = "all"; renderOutcome(); select(b.dataset.go); $("#detail").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+    else if (b.dataset.filter) { state.filter = b.dataset.filter; renderOutcome(); renderList(); }
+    else if (b.id === "replay") replay();
+  });
+
+  state.selected = fromHash() || "T-101";
+  renderAll();
+})();
+</script>

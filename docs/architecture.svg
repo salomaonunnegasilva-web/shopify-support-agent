@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5b6560"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #cfd5cf; stroke-width: 1.2; }
+      .ai { fill: #e9f2ec; stroke: #2f5d46; stroke-width: 1.6; }
+      .rule { fill: #fbf1dc; stroke: #9a6400; stroke-width: 1.4; }
+      .human { fill: #e3edf7; stroke: #2c5d8a; stroke-width: 1.4; }
+      .ext { fill: #f4f2ee; stroke: #b8b2a6; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .t { fill: #1f2420; font-weight: 600; font-size: 14px; }
+      .s { fill: #5b6560; font-size: 12px; }
+      .l { stroke: #5b6560; stroke-width: 1.4; fill: none; marker-end: url(#a); }
+      .lab { fill: #5b6560; font-size: 11.5px; }
+      .zone { fill: #1f2420; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+    </style>
+  </defs>
+  <rect width="1280" height="640" fill="#f8f7f3"/>
+
+  <text x="30" y="34" class="zone">CUSTOMER-FACING FLOW: EVERY REPLY IS APPROVED BY A PERSON</text>
+
+  <!-- inbound -->
+  <rect x="30" y="70" width="190" height="86" rx="10" class="ext"/>
+  <text x="46" y="98" class="t">Support inbox</text>
+  <text x="46" y="118" class="s">Gmail / any IMAP mailbox</text>
+  <text x="46" y="136" class="s">(demo: data/inbox.json)</text>
+
+  <!-- agent -->
+  <rect x="270" y="56" width="250" height="114" rx="10" class="ai"/>
+  <text x="286" y="84" class="t">Claude agent · Opus 5.5</text>
+  <text x="286" y="104" class="s">Messages API tool loop</text>
+  <text x="286" y="122" class="s">Structured output (JSON schema)</text>
+  <text x="286" y="140" class="s">Instructions = support-reply skill</text>
+  <text x="286" y="158" class="s">Cached system prompt + fallback</text>
+
+  <!-- scoped tools -->
+  <rect x="270" y="232" width="250" height="96" rx="10" class="box"/>
+  <text x="286" y="260" class="t">Scoped tools</text>
+  <text x="286" y="280" class="s">list_my_orders · get_order</text>
+  <text x="286" y="298" class="s">search_products · customer_history</text>
+  <text x="286" y="316" class="s">Only the sender's own orders</text>
+
+  <!-- shopify -->
+  <rect x="270" y="390" width="250" height="70" rx="10" class="ext"/>
+  <text x="286" y="418" class="t">Shopify Admin GraphQL</text>
+  <text x="286" y="438" class="s">(demo: data/*.json)</text>
+
+  <!-- guardrails -->
+  <rect x="570" y="56" width="230" height="200" rx="10" class="rule"/>
+  <text x="586" y="84" class="t">Deterministic guardrails</text>
+  <text x="586" y="106" class="s">• privacy / cross-customer access</text>
+  <text x="586" y="126" class="s">• prompt injection in the email</text>
+  <text x="586" y="146" class="s">• refund limit + 30-day window</text>
+  <text x="586" y="166" class="s">• "refund has been issued" claims</text>
+  <text x="586" y="186" class="s">• address change after shipping</text>
+  <text x="586" y="206" class="s">• chargeback language</text>
+  <text x="586" y="226" class="s">• low confidence / agent escalation</text>
+  <text x="586" y="246" class="s">→ ready · needs person · no reply</text>
+
+  <!-- review -->
+  <rect x="850" y="56" width="200" height="88" rx="10" class="box"/>
+  <text x="866" y="84" class="t">Slack review card</text>
+  <text x="866" y="104" class="s">#support-review</text>
+  <text x="866" y="122" class="s">route: support / sales / manager</text>
+
+  <rect x="850" y="168" width="200" height="88" rx="10" class="human"/>
+  <text x="866" y="196" class="t">Review console</text>
+  <text x="866" y="216" class="s">Edit draft · see lookups</text>
+  <text x="866" y="234" class="s">Approve &amp; send / dismiss</text>
+
+  <!-- outputs -->
+  <rect x="1090" y="56" width="160" height="70" rx="10" class="ext"/>
+  <text x="1106" y="84" class="t">Reply to customer</text>
+  <text x="1106" y="104" class="s">SMTP (demo: outbox)</text>
+
+  <rect x="1090" y="168" width="160" height="88" rx="10" class="ext"/>
+  <text x="1106" y="196" class="t">Ops log</text>
+  <text x="1106" y="216" class="s">Google Sheets via</text>
+  <text x="1106" y="234" class="s">Apps Script (or CSV)</text>
+
+  <!-- arrows: main flow -->
+  <path d="M220 113 H266" class="l"/>
+  <path d="M370 170 V228" class="l"/>
+  <path d="M420 228 V174" class="l"/>
+  <text x="378" y="203" class="lab">calls</text>
+  <text x="428" y="203" class="lab">results</text>
+  <path d="M395 328 V386" class="l"/>
+  <path d="M520 113 H566" class="l"/>
+  <text x="524" y="105" class="lab">decision</text>
+  <path d="M800 100 H846" class="l"/>
+  <path d="M800 212 H846" class="l"/>
+  <path d="M950 144 V164" class="l"/>
+  <path d="M1050 190 C1070 190 1070 91 1086 91" class="l"/>
+  <path d="M1050 212 H1086" class="l"/>
+  <text x="1056" y="158" class="lab">approved</text>
+
+  <!-- second zone -->
+  <line x1="30" y1="500" x2="1250" y2="500" stroke="#d9d6cd"/>
+  <text x="30" y="530" class="zone">TEAM TOOLS</text>
+
+  <rect x="30" y="548" width="250" height="74" rx="10" class="ai"/>
+  <text x="46" y="574" class="t">Claude Code</text>
+  <text x="46" y="594" class="s">.mcp.json + support-reply skill</text>
+  <text x="46" y="610" class="s">"look up order 1041 for me"</text>
+
+  <rect x="330" y="548" width="250" height="74" rx="10" class="box"/>
+  <text x="346" y="574" class="t">MCP server (stdio)</text>
+  <text x="346" y="594" class="s">orders · customers · products</text>
+  <text x="346" y="610" class="s">AI support queue</text>
+  <path d="M280 585 H326" class="l"/>
+  <path d="M455 548 C455 520 520 500 520 464" class="l"/>
+
+  <rect x="740" y="548" width="200" height="74" rx="10" class="ext"/>
+  <text x="756" y="574" class="t">Handled tickets</text>
+  <text x="756" y="594" class="s">categories · summaries</text>
+  <rect x="990" y="548" width="260" height="74" rx="10" class="ai"/>
+  <text x="1006" y="574" class="t">Grok (xAI) digest</text>
+  <text x="1006" y="594" class="s">Voice-of-customer brief for</text>
+  <text x="1006" y="610" class="s">marketing (Claude fallback)</text>
+  <path d="M940 585 H986" class="l"/>
+</svg>

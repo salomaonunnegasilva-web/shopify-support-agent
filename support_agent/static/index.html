@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support Agent Console</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">J&amp;P</span>
+      <div>
+        <h1>Support agent</h1>
+        <p class="sub">Juniper &amp; Pine · Shopify</p>
+      </div>
+    </div>
+    <div class="badges" id="badges"></div>
+    <div class="actions">
+      <button class="btn primary" id="run-all">Run agent on inbox</button>
+      <button class="btn" id="digest-btn">Marketing digest</button>
+      <button class="btn ghost" id="reset-btn" title="Restore the demo inbox">Reset</button>
+    </div>
+  </header>
+
+  <section class="stats" id="stats" aria-label="Queue metrics"></section>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" class="tab active" data-view="queue">Queue</button>
+    <button role="tab" class="tab" data-view="log">Ops log (Sheets)</button>
+  </nav>
+
+  <main id="queue-view" class="queue">
+    <aside class="list-pane">
+      <div class="filters" id="filters"></div>
+      <ul class="ticket-list" id="ticket-list"></ul>
+    </aside>
+    <section class="detail-pane" id="detail">
+      <div class="empty">Pick a ticket, or press <b>Run agent on inbox</b>.</div>
+    </section>
+    <section class="review-pane" id="review"></section>
+  </main>
+
+  <main id="log-view" class="log" hidden>
+    <p class="hint">Every sent, dismissed or spam ticket is appended here and, when <code>SHEETS_WEBHOOK_URL</code> is set, to a Google Sheet.</p>
+    <div class="table-wrap"><table id="log-table"></table></div>
+  </main>
+
+  <dialog id="digest-dialog">
+    <div class="dialog-head">
+      <h2>Voice-of-customer digest</h2>
+      <button class="btn ghost" id="digest-close" aria-label="Close">Close</button>
+    </div>
+    <p class="hint" id="digest-engine"></p>
+    <div id="digest-body" class="digest"></div>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
