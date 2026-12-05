@@ -93,7 +93,7 @@
   <path d="M950 144 V164" class="l"/>
   <path d="M1050 190 C1070 190 1070 91 1086 91" class="l"/>
   <path d="M1050 212 H1086" class="l"/>
-  <text x="1056" y="158" class="lab">approved</text>
+  <text x="1046" y="161" class="lab" text-anchor="end">approved</text>
 
   <!-- second zone -->
   <line x1="30" y1="500" x2="1250" y2="500" stroke="#d9d6cd"/>

@@ -21,7 +21,7 @@ AI Agent Development · Claude API · Model Context Protocol (MCP) · Shopify ·
 
 **Attachments**
 1. Cover: screenshot of the review console with a ticket open (take it after a Claude run)
-2. `docs/architecture.svg` exported as PNG
+2. `docs/architecture.png` (architecture diagram, 2560 x 1280)
 3. Screenshot of the guardrail flags on the privacy and prompt-injection tickets
 
 **Project URL**: https://claude.ai/artifact/6rb3PaCnBBCYnQGmKnXqA7 (clickable demo; set it to public first)
