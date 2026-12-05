@@ -24,8 +24,9 @@ AI Agent Development · Claude API · Model Context Protocol (MCP) · Shopify ·
 2. `docs/architecture.svg` exported as PNG
 3. Screenshot of the guardrail flags on the privacy and prompt-injection tickets
 
-**Project URL**: https://claude.ai/artifact/6rb3PaCnBBCYnQGmKnXqA7 (clickable demo; set it to public first) or the GitHub repository
+**Project URL**: https://claude.ai/artifact/6rb3PaCnBBCYnQGmKnXqA7 (clickable demo; set it to public first)
+**Code**: https://github.com/salomaonunnegasilva-web/shopify-support-agent
 **Video URL**: optional; the clickable demo replaces it
 
 **Line for the proposal**
-Clickable demo of a support agent I built with Claude: https://claude.ai/artifact/6rb3PaCnBBCYnQGmKnXqA7. It replays a real run on 11 Shopify support emails, including a privacy request and a prompt-injection attempt.
+Clickable demo of a support agent I built with Claude: https://claude.ai/artifact/6rb3PaCnBBCYnQGmKnXqA7. It replays a real run on 11 Shopify support emails, including a privacy request and a prompt-injection attempt. Code: https://github.com/salomaonunnegasilva-web/shopify-support-agent
